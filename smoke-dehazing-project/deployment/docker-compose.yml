@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  dehazing-api:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../weights:/app/weights   # mount trained weights instead of baking into the image
+    environment:
+      - PYTHONUNBUFFERED=1
+    # Uncomment to enable GPU (requires nvidia-container-toolkit on the host):
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    restart: unless-stopped

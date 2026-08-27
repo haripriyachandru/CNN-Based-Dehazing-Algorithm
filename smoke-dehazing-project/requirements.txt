@@ -1,0 +1,18 @@
+torch>=2.1.0
+torchvision>=0.16.0
+opencv-python-headless>=4.9.0
+numpy>=1.24.0
+tqdm>=4.66.0
+tensorboard>=2.15.0
+
+# backend
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+
+# optional: object detection overlay in inference/video_dehaze.py (--detect flag)
+ultralytics>=8.2.0
+
+# optional: edge/embedded deployment export & runtime
+onnx>=1.16.0
+onnxruntime>=1.17.0
